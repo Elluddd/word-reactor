@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Reactor — fuse fragments into compound words</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <!-- ============ TITLE / HOW TO PLAY ============ -->
+  <section id="screen-title" class="screen">
+    <p class="eyebrow">A WORD GAME ABOUT FUSION</p>
+    <h1>WORD<br>REACTOR</h1>
+    <p class="tagline">Fuse two fragments into one real compound word — before the reactor destabilizes.</p>
+
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li><strong>Pick two fragments</strong> from the grid — click them, or press their number keys (1–0).</li>
+        <li><strong>They fuse</strong> when they form a real compound word: <em>sun + flower = sunflower</em>.</li>
+        <li><strong>A real fusion scores</strong> points, adds +2 seconds, and fresh fragments drop in.</li>
+        <li><strong>A wrong fusion shakes the reactor</strong> — 5 wrong fusions and it melts down.</li>
+        <li><strong>Goal: fuse 12 words</strong> to fully charge the reactor before the 90 seconds run out.</li>
+        <li><strong>The twist:</strong> some fragments look like a pair but are not — <em>sun + fish</em> is no word at all. Decoys are everywhere.</li>
+      </ol>
+      <p class="controls">Controls: mouse to click fragments · keys 1–0 to pick them · 90 seconds a round</p>
+    </div>
+
+    <button id="start-btn" class="btn primary" type="button">Start the reactor</button>
+    <p class="foot">No install, no network — just you and the words.</p>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="screen-play" class="screen hidden">
+    <header class="hud">
+      <div class="hud-box">
+        <span class="hud-label">Score</span>
+        <span id="score-text" class="hud-value">0</span>
+      </div>
+      <div class="hud-box">
+        <span class="hud-label">Streak</span>
+        <span id="streak-text" class="hud-value small"></span>
+      </div>
+      <div class="hud-box">
+        <span class="hud-label">Fused</span>
+        <span id="fused-text" class="hud-value small">0 / 12 fused</span>
+      </div>
+    </header>
+
+    <div class="meters">
+      <div class="meter">
+        <div class="meter-head"><span>Time</span><span id="time-text">1:30</span></div>
+        <div class="meter-track"><div id="time-bar" class="meter-fill time"></div></div>
+      </div>
+      <div class="meter">
+        <div class="meter-head"><span>Reactor stability</span><span id="stability-text">5 / 5</span></div>
+        <div class="meter-track"><div id="stability-bar" class="meter-fill stability"></div></div>
+      </div>
+    </div>
+
+    <p id="feedback" class="feedback idle">Pick two fragments to fuse them.</p>
+
+    <div id="grid" class="grid" role="group" aria-label="Word fragments"></div>
+
+    <p class="hint">Click two tiles, or press keys 1–0. A real compound word fuses; a fake one shakes the reactor.</p>
+    <div id="fused-words" class="words"></div>
+  </section>
+
+  <!-- ============ GAME OVER ============ -->
+  <section id="screen-over" class="screen hidden">
+    <p class="eyebrow">ROUND OVER</p>
+    <h1>REACTOR<br>SHUTDOWN</h1>
+    <p id="over-reason" class="tagline">Time ran out — the reactor powered down.</p>
+
+    <div class="results">
+      <div class="result-box">
+        <span class="hud-label">Final score</span>
+        <span id="final-score" class="big">0</span>
+      </div>
+      <div class="result-row">
+        <span>Words fused: <strong id="final-fused">0</strong></span>
+        <span>Best streak: <strong id="final-streak">0</strong></span>
+      </div>
+      <p id="final-words" class="final-words"></p>
+    </div>
+
+    <button id="again-btn" class="btn primary" type="button">Play again</button>
+    <button id="title-btn" class="btn ghost" type="button">How to play</button>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
